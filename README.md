@@ -4,7 +4,7 @@
 
 - **서비스:** https://seohee0925.github.io/modoodoc-assignment/
 - **기술:** HTML, CSS, JavaScript / Node.js 크롤러
-- **데이터:** 여신티켓 실제 상품 24개, 공개 옵션 75개
+- **데이터:** 여신티켓 실제 상품 23개, 공개 옵션 82개 (재수집 시 판매 종료 1건 제외)
 
 ## 문제 정의와 기획
 
