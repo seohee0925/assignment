@@ -123,15 +123,15 @@ function treatmentRow(item) {
   const comparing = comparedIds.includes(item.id);
   const isSaved = saved.includes(item.id);
   return `<li class="treatment-row ${comparing ? 'in-comparison' : ''}">
-    <label class="row-check"><input type="checkbox" data-compare="${html(item.id)}" ${comparing ? 'checked' : ''} aria-label="${html(item.clinic + ' ' + item.title)} 비교 선택"></label>
     <div class="treatment-info">
-      <div class="clinic-line"><b>${html(item.clinic)}</b><span>${html(item.region + ' ' + item.district)}</span></div>
+      <div class="clinic-line"><span>${html(item.region + ' ' + item.district)}</span><span>${html(item.clinic)}</span></div>
       <button class="treatment-title" data-action="detail" data-id="${html(item.id)}">${html(item.title)}</button>
-      <div class="row-tags"><span>${html(item.category)}</span><span>옵션 ${item.optionCount}개</span>${item.firstVisit ? '<span class="condition-tag">첫 방문 조건</span>' : ''}${offer.selected ? '<span class="selected-tag">옵션 선택됨</span>' : ''}</div>
-      <div class="row-option"><span>비교 기준</span>${optionSelect(item)}</div>
+      <div class="row-tags"><span>${html(item.category)}</span>${item.firstVisit ? '<span>첫 방문 조건 확인</span>' : ''}</div>
+      <button class="row-option" data-action="detail" data-id="${html(item.id)}">${offer.selected ? `<span class="selected-option">${html(offer.name)}</span><span>옵션 변경 ↗</span>` : `옵션 ${item.optionCount}개 살펴보기 <span aria-hidden="true">↗</span>`}</button>
     </div>
-    <div class="treatment-price"><span>기본 표시 가격</span><strong>${money(offer.price)}<small>원</small></strong><span>${vat(item.vat)}</span><button class="detail-link" data-action="detail" data-id="${html(item.id)}">옵션·혜택 조건 보기</button></div>
-    <div class="row-utilities"><button class="icon-button save-button ${isSaved ? 'saved' : ''}" data-action="save" data-id="${html(item.id)}" aria-pressed="${isSaved}" aria-label="${html(item.clinic + ' ' + item.title)} ${isSaved ? '저장 해제' : '저장'}">${bookmark}</button>${sourceButton(item)}</div>
+    <div class="treatment-price"><span>${offer.selected ? '선택한 옵션 가격' : '상품 대표 가격'}</span><strong>${money(offer.price)}<small>원</small></strong><span>${vat(item.vat)}</span></div>
+    <div class="row-bottom"><label class="row-check"><input type="checkbox" data-compare="${html(item.id)}" ${comparing ? 'checked' : ''} aria-label="${html(item.clinic + ' ' + item.title)} 비교 선택"><span>${comparing ? '비교 선택됨' : '비교에 담기'}</span></label>
+    <div class="row-utilities"><button class="save-button ${isSaved ? 'saved' : ''}" data-action="save" data-id="${html(item.id)}" aria-pressed="${isSaved}" aria-label="${html(item.clinic + ' ' + item.title)} ${isSaved ? '저장 해제' : '저장'}">${bookmark}<span>${isSaved ? '저장됨' : '저장'}</span></button>${sourceButton(item, '원문 보기')}</div></div>
   </li>`;
 }
 
@@ -155,7 +155,7 @@ function render() {
   $('#category-list').innerHTML = categories
     .map(
       (category) =>
-        `<button data-action="category" data-value="${html(category)}" class="${filters.category === category ? 'active' : ''}">${category}<span>${category === '전체' ? items.length : items.filter((item) => item.category === category).length}</span></button>`,
+        `<button data-action="category" data-value="${html(category)}" aria-pressed="${filters.category === category}" class="${filters.category === category ? 'active' : ''}">${category}<span>${category === '전체' ? items.length : items.filter((item) => item.category === category).length}</span></button>`,
     )
     .join('');
   const regions = [...new Set(items.map((item) => item.region))].sort();
@@ -169,7 +169,7 @@ function render() {
       )
       .join('');
   document.querySelectorAll('[name="budget"]').forEach((input) => {
-    input.checked = input.value === filters.budget;
+    input.value = filters.budget;
   });
   const chips = [
     ['query', filters.query ? '검색: ' + filters.query : ''],
@@ -197,7 +197,7 @@ function render() {
       '<div class="empty-state"><h3>조건에 맞는 시술이 없습니다.</h3><p>검색어나 지역·예산 조건을 바꿔보세요.</p><button class="button secondary" data-action="reset">전체 시술 보기</button></div>';
   else
     $('#result-content').innerHTML =
-      '<div class="list-heading"><span>비교</span><span>시술 정보</span><span>가격</span></div><ul class="treatment-list">' +
+      '<ul class="treatment-list">' +
       list.slice(pagination.start, pagination.end).map(treatmentRow).join('') +
       '</ul>';
   $('#pagination').hidden = loading || failed || !list.length;
