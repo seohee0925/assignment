@@ -1,0 +1,1003 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04T03:01:35.768Z",
+  "sourceCount": 1,
+  "sourceName": "여신티켓",
+  "sourceHome": "https://www.yeoshin.co.kr",
+  "items": [
+    {
+      "id": "35032",
+      "title": "[대표원장상담시술] 주름보톡스 오픈특가",
+      "clinic": "선샤인의원",
+      "price": 16500,
+      "category": "보톡스",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/35032",
+      "address": "서울특별시 송파구 올림픽로 102, 10층(잠실동, 서일빌딩)",
+      "region": "서울",
+      "district": "송파구",
+      "vat": "included",
+      "units": [
+        "1부위",
+        "3부위"
+      ],
+      "options": [
+        {
+          "name": "주름보톡스 1부위 (하이톡스)",
+          "price": 16500,
+          "benefitPrice": 7900
+        },
+        {
+          "name": "주름보톡스 1부위 (코어톡스)",
+          "price": 22000,
+          "benefitPrice": 12800
+        },
+        {
+          "name": "주름보톡스 1부위 (제오민)",
+          "price": 66000,
+          "benefitPrice": 52400
+        },
+        {
+          "name": "주름보톡스 1부위 (앨러간)",
+          "price": 220000,
+          "benefitPrice": 198000
+        },
+        {
+          "name": "주름보톡스 3부위 (하이톡스)",
+          "price": 33000,
+          "benefitPrice": 22700
+        }
+      ],
+      "optionCount": 8,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T02:59:40.520Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "28460",
+      "title": "[1st 감사제] 주름 보톡스 1부위",
+      "clinic": "예피다의원",
+      "price": 17500,
+      "category": "보톡스",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/28460",
+      "address": "서울특별시 강남구 강남대로 624, 6층(신사동, ict tower)",
+      "region": "서울",
+      "district": "강남구",
+      "vat": "included",
+      "units": [
+        "1부위",
+        "4부위",
+        "3부위"
+      ],
+      "options": [
+        {
+          "name": "국산)주름보톡스 1부위(이마,미간,눈썹산,눈가,눈밑,콧등주름,자갈턱 중 택1)",
+          "price": 17500,
+          "benefitPrice": 8800
+        },
+        {
+          "name": "국산)주름보톡스 4부위(이마,미간,눈썹산,눈가,눈밑,콧등주름,자갈턱 중 택4)",
+          "price": 49000,
+          "benefitPrice": 37100
+        },
+        {
+          "name": "제오민)주름보톡스 1부위(이마,미간,눈썹산,눈가,눈밑,콧등주름,자갈턱 중 택1)",
+          "price": 91000,
+          "benefitPrice": 74900
+        },
+        {
+          "name": "티엠버스)주름보톡스 3부위(이마,미간,눈썹산,눈가,눈밑,콧등주름,자갈턱 중 택3)",
+          "price": 93100,
+          "benefitPrice": 76800
+        },
+        {
+          "name": "제오민)주름보톡스 3부위(이마,미간,눈썹산,눈가,눈밑,콧등주름,자갈턱 중 택3)",
+          "price": 234000,
+          "benefitPrice": 212000
+        }
+      ],
+      "optionCount": 10,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T02:59:45.541Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "159",
+      "title": "사각턱/침샘 보톡스 (국산, 외국산)",
+      "clinic": "유앤아이의원(영등포점)",
+      "price": 14300,
+      "category": "보톡스",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/159",
+      "address": "서울특별시 영등포구 영중로 12, 7층 전체(B15호 제외)(영등포동3가, 에쉐르아이 시네마 쇼핑몰)",
+      "region": "서울",
+      "district": "영등포구",
+      "vat": "included",
+      "units": [],
+      "options": [
+        {
+          "name": "턱보톡스(국산)",
+          "price": 14300,
+          "benefitPrice": 6500
+        },
+        {
+          "name": "턱보톡스(독일산)",
+          "price": 93500,
+          "benefitPrice": 77200
+        },
+        {
+          "name": "턱보톡스(영국산)",
+          "price": 121000,
+          "benefitPrice": 104000
+        },
+        {
+          "name": "턱보톡스(미국산)",
+          "price": 176000,
+          "benefitPrice": 154000
+        },
+        {
+          "name": "침샘보톡스(국산)",
+          "price": 75900,
+          "benefitPrice": 61400
+        }
+      ],
+      "optionCount": 7,
+      "checks": [
+        "용량·횟수 확인",
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T02:59:50.520Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "35116",
+      "title": "사각턱보톡스 특가 이벤트",
+      "clinic": "대구미의원",
+      "price": 9900,
+      "category": "보톡스",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/35116",
+      "address": "대구광역시 중구 중앙대로 366, 4층 401호(덕산동, 반월센트럴타워)",
+      "region": "대구",
+      "district": "중구",
+      "vat": "included",
+      "units": [
+        "1회"
+      ],
+      "options": [
+        {
+          "name": "국산 사각턱보톡스 1회",
+          "price": 9900,
+          "benefitPrice": 4600
+        },
+        {
+          "name": "코어톡스 사각턱보톡스 1회",
+          "price": 35200,
+          "benefitPrice": 24700
+        },
+        {
+          "name": "제오민 사각턱보톡스 1회",
+          "price": 86900,
+          "benefitPrice": 71300
+        }
+      ],
+      "optionCount": 3,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T02:59:55.630Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "2646",
+      "title": "겨드랑이/인중제모",
+      "clinic": "VS라인의원(압구정점)",
+      "price": 9900,
+      "category": "제모",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/2646",
+      "address": "서울특별시 강남구 압구정로30길 51, 3층 301호(신사동, I.S.A 빌딩)",
+      "region": "서울",
+      "district": "강남구",
+      "vat": "included",
+      "units": [
+        "1회",
+        "5회"
+      ],
+      "options": [
+        {
+          "name": "(여) 겨드랑이 or 인중 1회",
+          "price": 9900,
+          "benefitPrice": 4600
+        },
+        {
+          "name": "(여) 겨드랑이 or 인중 5회",
+          "price": 29700,
+          "benefitPrice": 19800
+        }
+      ],
+      "optionCount": 2,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:00.559Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "13170",
+      "title": "레이저제모",
+      "clinic": "영드림의원",
+      "price": 10000,
+      "category": "제모",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/13170",
+      "address": "서울특별시 송파구 백제고분로 262, 2층 1호(삼전동)",
+      "region": "서울",
+      "district": "송파구",
+      "vat": "included",
+      "units": [
+        "1회",
+        "5회"
+      ],
+      "options": [
+        {
+          "name": "인중 1회",
+          "price": 10000,
+          "benefitPrice": 4500
+        },
+        {
+          "name": "인중 5회",
+          "price": 45000,
+          "benefitPrice": 33500
+        },
+        {
+          "name": "인중+턱 1회",
+          "price": 20000,
+          "benefitPrice": 11000
+        },
+        {
+          "name": "인중+턱 5회",
+          "price": 90000,
+          "benefitPrice": 74000
+        }
+      ],
+      "optionCount": 12,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:05.581Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "17618",
+      "title": "젠틀맥스프로 플러스 여성 제모",
+      "clinic": "포레나의원",
+      "price": 33000,
+      "category": "제모",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/17618",
+      "address": "서울특별시 마포구 양화로 140, H-CUBE 7층 일부(동교동)",
+      "region": "서울",
+      "district": "마포구",
+      "vat": "included",
+      "units": [
+        "1회",
+        "5회"
+      ],
+      "options": [
+        {
+          "name": "여성 겨드랑이 제모 1회",
+          "price": 33000,
+          "benefitPrice": 22700
+        },
+        {
+          "name": "여성 인중+겨드랑이 제모 1회",
+          "price": 44000,
+          "benefitPrice": 32600
+        },
+        {
+          "name": "여성 팔하완(팔꿈치 포함) 제모 1회",
+          "price": 143000,
+          "benefitPrice": 126000
+        },
+        {
+          "name": "여성 브라질리언(항문 포함) 제모 1회",
+          "price": 242000,
+          "benefitPrice": 220000
+        },
+        {
+          "name": "여성 종아리 (무릎 포함) 제모 5회",
+          "price": 1089000,
+          "benefitPrice": 1052000
+        }
+      ],
+      "optionCount": 10,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:10.548Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "37015",
+      "title": "듀얼토닝 3000샷(피코/나노/제네시스)",
+      "clinic": "본라인한의원(을지로점)",
+      "price": 39000,
+      "category": "레이저·토닝",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/37015",
+      "address": "서울특별시 종로구 청계천로 73,3층(관철동)",
+      "region": "서울",
+      "district": "종로구",
+      "vat": "included",
+      "units": [
+        "3000샷",
+        "000샷",
+        "1회"
+      ],
+      "options": [
+        {
+          "name": "듀얼토닝 3,000샷 1회",
+          "price": 39000,
+          "benefitPrice": 28100
+        }
+      ],
+      "optionCount": 1,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:15.651Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "38558",
+      "title": "레이저+제네시스+피코토닝=트리플토닝 이벤트",
+      "clinic": "태후한의원",
+      "price": 26000,
+      "category": "레이저·토닝",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/38558",
+      "address": "경기도 성남시 분당구 성남대로 151, 215호(구미동, 분당엠코헤리츠)",
+      "region": "경기",
+      "district": "성남시",
+      "vat": "included",
+      "units": [
+        "1회",
+        "000샷",
+        "5000샷",
+        "10회"
+      ],
+      "options": [
+        {
+          "name": "레이저 토닝(1회 2,000샷 이상)",
+          "price": 26000,
+          "benefitPrice": 16400
+        },
+        {
+          "name": "트리플 토닝=레이저+제네시스+피코토닝(1회, 5000샷 이상)",
+          "price": 99000,
+          "benefitPrice": 82100
+        },
+        {
+          "name": "트리플 토닝 10회권=레이저+제네시스+피코토닝(1회 5,000샷 이상)",
+          "price": 726000,
+          "benefitPrice": 689000
+        },
+        {
+          "name": "듀얼 토닝=레이저+제네시스 토닝(1회 4,000샷 이상)",
+          "price": 63800,
+          "benefitPrice": 50500
+        },
+        {
+          "name": "듀얼 토닝 10회권=레이저+제네시스 토닝(1회 4,000샷 이상)",
+          "price": 448800,
+          "benefitPrice": 419400
+        }
+      ],
+      "optionCount": 9,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:20.629Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "1078",
+      "title": "명동루비_레블라이트SI",
+      "clinic": "루비의원(명동점)",
+      "price": 50000,
+      "category": "레이저·토닝",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/1078",
+      "address": "서울특별시 중구 명동길 65, 5층(명동1가, 보림빌딩)",
+      "region": "서울",
+      "district": "중구",
+      "vat": "included",
+      "units": [
+        "1회",
+        "5회"
+      ],
+      "options": [
+        {
+          "name": "레블라이트SI 1회",
+          "price": 50000,
+          "benefitPrice": 38000
+        },
+        {
+          "name": "레블라이트SI 5회",
+          "price": 200000,
+          "benefitPrice": 178000
+        }
+      ],
+      "optionCount": 4,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:25.616Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "32333",
+      "title": "[고주파 주입시간 확인] 인모드 리프팅",
+      "clinic": "끗한의원(강남)",
+      "price": 24200,
+      "category": "리프팅",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/32333",
+      "address": "서울특별시 서초구 강남대로 463, 12층 1201호,1202호(서초동, 리젠타워)",
+      "region": "서울",
+      "district": "서초구",
+      "vat": "included",
+      "units": [
+        "1부위"
+      ],
+      "options": [
+        {
+          "name": "EVENT] 인모드 FX 1부위",
+          "price": 24200,
+          "benefitPrice": 14800
+        }
+      ],
+      "optionCount": 1,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:30.752Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "29690",
+      "title": "[1.0J 강력에너지] 슈링크 유니버스",
+      "clinic": "끗한의원(부산서면점)",
+      "price": 30800,
+      "category": "리프팅",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/29690",
+      "address": "부산광역시 부산진구 서면로 74, 402호(부전동, 아이온시티빌딩)",
+      "region": "부산",
+      "district": "부산진구",
+      "vat": "included",
+      "units": [
+        "100샷",
+        "300샷"
+      ],
+      "options": [
+        {
+          "name": "정품팁 유니버스 100샷 (EYE팁, 바디팁, 부스터팁 가능)",
+          "price": 30800,
+          "benefitPrice": 20800
+        },
+        {
+          "name": "정품팁 유니버스 300샷 (EYE팁, 바디팁, 부스터팁 가능)",
+          "price": 89100,
+          "benefitPrice": 73200
+        }
+      ],
+      "optionCount": 2,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:35.790Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "34458",
+      "title": "ONDA(온다) 페이스 리프팅",
+      "clinic": "아크로한의원",
+      "price": 33000,
+      "category": "리프팅",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/34458",
+      "address": "서울특별시 강남구 강남대로 480, 2층(논현동, 보라티알)",
+      "region": "서울",
+      "district": "강남구",
+      "vat": "included",
+      "units": [],
+      "options": [
+        {
+          "name": "페이스 온다 1만줄(10kJ)",
+          "price": 33000,
+          "benefitPrice": 22700
+        },
+        {
+          "name": "페이스 온다 6만줄(60kJ)",
+          "price": 198000,
+          "benefitPrice": 176000
+        },
+        {
+          "name": "페이스 온다 9만줄(90kJ)",
+          "price": 297000,
+          "benefitPrice": 275000
+        },
+        {
+          "name": "페이스 온다 12만줄(120kJ)",
+          "price": 396000,
+          "benefitPrice": 369200
+        }
+      ],
+      "optionCount": 4,
+      "checks": [
+        "용량·횟수 확인",
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:40.682Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "35827",
+      "title": "라라필/블랙필/아쿠아필 피부관리 오픈특가",
+      "clinic": "레브서울의원",
+      "price": 42900,
+      "category": "피부관리",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/35827",
+      "address": "서울시 강남구 강남대로 412,4층",
+      "region": "서울",
+      "district": "",
+      "vat": "included",
+      "units": [
+        "1회"
+      ],
+      "options": [
+        {
+          "name": "아쿠아필 (1,2,3제) 1회",
+          "price": 42900,
+          "benefitPrice": 31700
+        },
+        {
+          "name": "라라필 1회",
+          "price": 75900,
+          "benefitPrice": 61400
+        },
+        {
+          "name": "블랙필 1회",
+          "price": 86900,
+          "benefitPrice": 71300
+        }
+      ],
+      "optionCount": 3,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:45.607Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "33514",
+      "title": "[꽉채운] LDM 관리 + 모델링팩",
+      "clinic": "끗한의원(일산)",
+      "price": 42900,
+      "category": "피부관리",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/33514",
+      "address": "경기도 고양시 일산동구 정발산로 33, 낙원프라자 8층 801, 803호 (장항동)",
+      "region": "경기",
+      "district": "고양시",
+      "vat": "included",
+      "units": [
+        "12분"
+      ],
+      "options": [
+        {
+          "name": "LDM 초음파 관리 12분 이상 + 자운고 모델링팩",
+          "price": 42900,
+          "benefitPrice": 31700
+        },
+        {
+          "name": "LDM 초음파 관리 12분 이상 + 자운고 모델링팩",
+          "price": 394900,
+          "benefitPrice": 368200
+        }
+      ],
+      "optionCount": 2,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:50.625Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "21231",
+      "title": "LDM물방울 촉촉 수분관리",
+      "clinic": "가산시그니처정형외과의원",
+      "price": 44000,
+      "category": "피부관리",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/21231",
+      "address": "서울특별시 금천구 가산디지털2로 144, 2층 211호 211, 212, 213, 214(가산동, 현대테라타워가산DK)",
+      "region": "서울",
+      "district": "금천구",
+      "vat": "included",
+      "units": [
+        "6분",
+        "1회",
+        "12분"
+      ],
+      "options": [
+        {
+          "name": "LDM 6분 1회",
+          "price": 44000,
+          "benefitPrice": 32600
+        },
+        {
+          "name": "LDM 12분 1회",
+          "price": 88000,
+          "benefitPrice": 72200
+        }
+      ],
+      "optionCount": 2,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:00:55.774Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "5871",
+      "title": "명동루비_인모드",
+      "clinic": "루비의원(명동점)",
+      "price": 50000,
+      "category": "리프팅",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/5871",
+      "address": "서울특별시 중구 명동길 65, 5층(명동1가, 보림빌딩)",
+      "region": "서울",
+      "district": "중구",
+      "vat": "included",
+      "units": [
+        "1부위"
+      ],
+      "options": [
+        {
+          "name": "인모드 FXorFORMA 1부위",
+          "price": 50000,
+          "benefitPrice": 38000
+        },
+        {
+          "name": "인모드 FXorFORMA 풀페이스",
+          "price": 110000,
+          "benefitPrice": 93000
+        },
+        {
+          "name": "인모드 FX+FORMA 풀페이스",
+          "price": 199000,
+          "benefitPrice": 177000
+        }
+      ],
+      "optionCount": 5,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:00.709Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "33445",
+      "title": "디디 클라리티2 여성 브라질리언 제모",
+      "clinic": "디디한의원(마곡점)",
+      "price": 49000,
+      "category": "제모",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/33445",
+      "address": "서울특별시 강서구 마곡중앙로55, 401~407호(마곡동, 문영 퀸즈파크1 3)",
+      "region": "서울",
+      "district": "강서구",
+      "vat": "included",
+      "units": [
+        "1회"
+      ],
+      "options": [
+        {
+          "name": "여자 브라질리언 제모 항문 제외 1회",
+          "price": 49000,
+          "benefitPrice": 37100
+        },
+        {
+          "name": "여자 브라질리언 제모 항문 포함 1회",
+          "price": 69000,
+          "benefitPrice": 55100
+        },
+        {
+          "name": "여자 브라질리언 제모 항문 제외 1년 무제한",
+          "price": 399000,
+          "benefitPrice": 372100
+        },
+        {
+          "name": "여자 브라질리언 제모 항문 포함 1년 무제한",
+          "price": 599000,
+          "benefitPrice": 562100
+        }
+      ],
+      "optionCount": 4,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:05.674Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "1442",
+      "title": "365연중무휴 쥬베룩",
+      "clinic": "톡스앤필의원(삼성점)",
+      "price": 38000,
+      "category": "피부관리",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/1442",
+      "address": "서울특별시 강남구 테헤란로 87길 29, 3층 (삼성동, 엠타워)",
+      "region": "서울",
+      "district": "강남구",
+      "vat": "included",
+      "units": [
+        "1cc",
+        "3cc"
+      ],
+      "options": [
+        {
+          "name": "쥬베룩 스킨 1cc",
+          "price": 38000,
+          "benefitPrice": 27200
+        },
+        {
+          "name": "쥬베룩 볼륨 3cc",
+          "price": 177000,
+          "benefitPrice": 155000
+        },
+        {
+          "name": "눈밑 전용 쥬베룩아이 1vial",
+          "price": 190000,
+          "benefitPrice": 168000
+        }
+      ],
+      "optionCount": 3,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:10.642Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "27608",
+      "title": "[모공속청소]로션X+아쿠아필(2단계)패키지",
+      "clinic": "수지의원",
+      "price": 33000,
+      "category": "피부관리",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/27608",
+      "address": "서울특별시 송파구 가락로 99, 3층 301호(석촌동)",
+      "region": "서울",
+      "district": "송파구",
+      "vat": "included",
+      "units": [
+        "1회",
+        "5회"
+      ],
+      "options": [
+        {
+          "name": "모공청소] 로션X(피지연화)+아쿠아필(2단계)+재생레이저+시트팩 1회",
+          "price": 33000,
+          "benefitPrice": 22700
+        },
+        {
+          "name": "모공청소] 로션X(피지연화)+아쿠아필(3단계)+재생레이저+시트팩 1회",
+          "price": 40000,
+          "benefitPrice": 29000
+        },
+        {
+          "name": "모공청소] 로션X(피지연화)+아쿠아필(3단계)+재생레이저+시트팩 5회",
+          "price": 195000,
+          "benefitPrice": 173000
+        }
+      ],
+      "optionCount": 6,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:15.734Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "37001",
+      "title": "아쿠아필(1·2·3제) + 모델링팩",
+      "clinic": "본라인한의원(을지로점)",
+      "price": 30000,
+      "category": "피부관리",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/37001",
+      "address": "서울특별시 종로구 청계천로 73,3층(관철동)",
+      "region": "서울",
+      "district": "종로구",
+      "vat": "included",
+      "units": [
+        "1회"
+      ],
+      "options": [
+        {
+          "name": "아쿠아필 + 모델링팩 1회",
+          "price": 30000,
+          "benefitPrice": 20000
+        }
+      ],
+      "optionCount": 1,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:20.677Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "27564",
+      "title": "레이저 제모(남자/여자)",
+      "clinic": "강남피어리의원",
+      "price": 11000,
+      "category": "제모",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/27564",
+      "address": "서울특별시 강남구 강남대로 590(논현동, 미혜빌딩 10층)",
+      "region": "서울",
+      "district": "강남구",
+      "vat": "included",
+      "units": [
+        "1회",
+        "5회"
+      ],
+      "options": [
+        {
+          "name": "겨드랑이 제모 1회",
+          "price": 11000,
+          "benefitPrice": 5000
+        },
+        {
+          "name": "겨드랑이 제모 5회",
+          "price": 50000,
+          "benefitPrice": 38000
+        },
+        {
+          "name": "얼굴 전체 제모 1회",
+          "price": 55000,
+          "benefitPrice": 42500
+        },
+        {
+          "name": "얼굴 전체 제모 5회",
+          "price": 250000,
+          "benefitPrice": 228000
+        }
+      ],
+      "optionCount": 5,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:25.656Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "19445",
+      "title": "헐리우드 스펙트라 토닝 1회",
+      "clinic": "뷰티앤디지털치과병원",
+      "price": 33000,
+      "category": "레이저·토닝",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/19445",
+      "address": "경기도 파주시 경의로 1240번길 19, 7층 1~6호, 8층 1~6호(와동동)",
+      "region": "경기",
+      "district": "파주시",
+      "vat": "included",
+      "units": [
+        "1회",
+        "10회"
+      ],
+      "options": [
+        {
+          "name": "헐리우드 스펙트라 토닝 1회",
+          "price": 33000,
+          "benefitPrice": 22700
+        },
+        {
+          "name": "헐리우드 스펙트라 토닝 10회",
+          "price": 330000,
+          "benefitPrice": 306500
+        }
+      ],
+      "optionCount": 2,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:30.643Z",
+      "firstVisit": false,
+      "available": true
+    },
+    {
+      "id": "34169",
+      "title": "피코 토닝｜기미 흑자 주근깨 잡티 피부톤",
+      "clinic": "진심과정성한의원",
+      "price": 29000,
+      "category": "레이저·토닝",
+      "source": "여신티켓",
+      "sourceUrl": "https://www.yeoshin.co.kr/event/mobile/34169",
+      "address": "경기도수원시 영통구 도청로18번길 26, 335호 336호 337호(이의동, 힐스테이트광교중앙역)",
+      "region": "경기",
+      "district": "",
+      "vat": "included",
+      "units": [
+        "1회",
+        "1500샷",
+        "3000샷"
+      ],
+      "options": [
+        {
+          "name": "피코 레이저 토닝 1회 (1500샷, 야누스 피부 진단)",
+          "price": 29000,
+          "benefitPrice": 19100
+        },
+        {
+          "name": "모공 잡티 듀얼 재생 토닝 1회 (피코 토닝, 피코 프락셀, 야누스 피부 진단 및 진정팩, 재생 LED)",
+          "price": 129000,
+          "benefitPrice": 112000
+        },
+        {
+          "name": "피코 레이저 토닝 1회 (3000샷 보장, 야누스 피부 진단 및 진정팩, 재생 LED)",
+          "price": 49000,
+          "benefitPrice": 37100
+        },
+        {
+          "name": "흑자, 주근깨, 잡티, 스팟 제거 1개 (100원 크기 이하)",
+          "price": 34900,
+          "benefitPrice": 24500
+        }
+      ],
+      "optionCount": 4,
+      "checks": [
+        "쿠폰·포인트 적용 조건 확인"
+      ],
+      "crawledAt": "2026-12-04T03:01:35.756Z",
+      "firstVisit": false,
+      "available": true
+    }
+  ]
+}
