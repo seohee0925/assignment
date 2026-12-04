@@ -7,6 +7,7 @@ import {
   storedSelections,
   pageState,
   sourceLink,
+  escapeHtml,
 } from '../catalog.js';
 
 const a = {
@@ -28,6 +29,11 @@ test('비교 표는 카탈로그의 순서가 아닌 사용자가 선택한 순�
     comparedInOrder([a, b], ['2', '2', 'gone']).map((x) => x.id),
     ['2'],
   );
+});
+
+test('원문과 검색어를 HTML에 넣을 때 태그·속성 문자를 이스케이프한다', () => {
+  assert.equal(escapeHtml('<img src=x onerror="alert(1)">'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+  assert.equal(escapeHtml("' & >"), '&#39; &amp; &gt;');
 });
 test('선택한 옵션의 이름·기본 가격·혜택가를 함께 바꾼다', () => {
   assert.deepEqual(offerOf(a, 1), {

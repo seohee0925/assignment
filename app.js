@@ -136,6 +136,10 @@ function treatmentRow(item) {
 }
 
 function render() {
+  const active = document.activeElement;
+  const focusData = active?.dataset;
+  const focusInModal = modal.contains(active);
+  const focusValue = active?.value;
   const list = results();
   const pagination = pageState(list.length, page, 8);
   page = pagination.current;
@@ -207,6 +211,16 @@ function render() {
   $('#comparison-bar').innerHTML =
     `<div class="comparison-bar-inner"><b>비교 선택 <span>${compared.length}/3</span></b><div class="comparison-picks">${compared.map((item) => `<button data-action="uncompare" data-id="${html(item.id)}">${html(item.clinic)} <span aria-hidden="true">×</span></button>`).join('')}</div><button class="clear-comparison" data-action="clear-compare">비우기</button><button class="button primary" data-action="compare">비교하기</button></div>`;
   if (modal.open) renderModal();
+  // 목록을 다시 그린 뒤에도 선택 중이던 컨트롤의 키보드 위치를 유지합니다.
+  if (active && !active.isConnected && focusData) {
+    const scope = focusInModal ? modal : document;
+    const replacement = [...scope.querySelectorAll('[data-option],[data-compare],[data-action]')].find(element => {
+      if (focusData.option) return element.dataset.option === focusData.option && element.tagName === active.tagName && (active.type !== 'radio' || element.value === focusValue);
+      if (focusData.compare) return element.dataset.compare === focusData.compare;
+      return element.dataset.action === focusData.action && element.dataset.id === focusData.id && element.dataset.value === focusData.value;
+    });
+    replacement?.focus({preventScroll:true});
+  }
 }
 
 function changeOption(id, index) {
