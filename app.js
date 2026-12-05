@@ -6,7 +6,10 @@ import {
   pageState,
   sourceLink,
   escapeHtml,
+  comparisonPrice,
+  filterItems,
 } from './catalog.js';
+import { sources } from './sources.js';
 
 const $ = (selector) => document.querySelector(selector);
 const html = escapeHtml;
@@ -24,6 +27,7 @@ const date = (value) =>
   });
 const vat = (value) =>
   value === 'included' ? '부가세 포함' : value === 'excluded' ? '부가세 별도' : '부가세 확인 필요';
+const priceNote = (item) => item.vat === 'excluded' ? '부가세 포함 환산' : vat(item.vat);
 const bookmark =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 const modal = $('#modal');
@@ -66,6 +70,8 @@ function readFilters() {
       ? params.get('max')
       : '',
     saved: params.get('saved') === '1',
+    source: sources.some((source) => source.id === params.get('source')) ? params.get('source') : '전체',
+    confirmed: params.get('vat') === 'known',
   };
 }
 let filters = readFilters();
@@ -79,31 +85,14 @@ function setFilters(change) {
   if (filters.region !== '전체') params.set('region', filters.region);
   if (filters.budget) params.set('max', filters.budget);
   if (filters.saved) params.set('saved', '1');
+  if (filters.source !== '전체') params.set('source', filters.source);
+  if (filters.confirmed) params.set('vat', 'known');
   history.replaceState(null, '', location.pathname + (params.size ? '?' + params.toString() : ''));
   render();
 }
 
 function results() {
-  const words = filters.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const result = items.filter((item) => {
-    const text =
-      `${item.title} ${item.clinic} ${item.address} ${item.category} ${item.options.map((option) => option.name).join(' ')}`.toLowerCase();
-    return (
-      words.every((word) => text.includes(word)) &&
-      (filters.category === '전체' || item.category === filters.category) &&
-      (filters.region === '전체' || item.region === filters.region) &&
-      (!filters.budget || offerOf(item, selections[item.id]).price <= Number(filters.budget)) &&
-      (!filters.saved || saved.includes(item.id))
-    );
-  });
-  if (sort === 'low' || sort === 'high') {
-    result.sort(
-      (a, b) =>
-        (offerOf(a, selections[a.id]).price - offerOf(b, selections[b.id]).price) *
-        (sort === 'low' ? 1 : -1),
-    );
-  } else if (sort === 'name') result.sort((a, b) => a.clinic.localeCompare(b.clinic, 'ko'));
-  return result;
+  return filterItems(items, filters, selections, sort).filter((item) => !filters.saved || saved.includes(item.id));
 }
 
 function optionSelect(item) {
@@ -115,7 +104,7 @@ function optionSelect(item) {
 }
 
 function sourceButton(item, label = '원문') {
-  return `<a href="${html(sourceLink(item.sourceUrl))}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`;
+  return `<a href="${html(sourceLink(item.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="${html(item.source + '에서 ' + item.clinic + ' ' + item.title + ' 원문 보기 (새 탭)')}">${label}<span class="sr-only"> (새 탭)</span></a>`;
 }
 
 function treatmentRow(item) {
@@ -124,12 +113,12 @@ function treatmentRow(item) {
   const isSaved = saved.includes(item.id);
   return `<li class="treatment-row ${comparing ? 'in-comparison' : ''}">
     <div class="treatment-info">
-      <div class="clinic-line"><span>${html(item.region + ' ' + item.district)}</span><span>${html(item.clinic)}</span></div>
+      <div class="clinic-line"><span class="source-label">${html(item.source)}</span><span>${html(item.clinic)}</span><span>${html(item.region + ' ' + item.district)}</span></div>
       <button class="treatment-title" data-action="detail" data-id="${html(item.id)}">${html(item.title)}</button>
       <div class="row-tags"><span>${html(item.category)}</span>${item.firstVisit ? '<span>첫 방문 조건 확인</span>' : ''}</div>
-      <button class="row-option" data-action="detail" data-id="${html(item.id)}">${offer.selected ? `<span class="selected-option">${html(offer.name)}</span><span>옵션 변경 ↗</span>` : `옵션 ${item.optionCount}개 살펴보기 <span aria-hidden="true">↗</span>`}</button>
+      <button class="row-option" data-action="detail" data-id="${html(item.id)}">${offer.selected ? `<span class="selected-option">${html(offer.name)}</span><span>옵션 변경</span>` : item.options.length ? `공개 옵션 ${item.options.length}개 살펴보기` : '가격 조건·원문 확인'}</button>
     </div>
-    <div class="treatment-price"><span>${offer.selected ? '선택한 옵션 가격' : '상품 대표 가격'}</span><strong>${money(offer.price)}<small>원</small></strong><span>${vat(item.vat)}</span></div>
+    <div class="treatment-price"><span>${offer.selected ? '선택한 옵션' : item.priceLabel || '상품 대표 가격'}</span><strong>${money(comparisonPrice(item, selections[item.id]))}<small>원</small></strong><span class="${item.vat === 'unknown' ? 'unconfirmed' : ''}">${priceNote(item)}</span>${item.vat === 'excluded' ? `<span class="original-price">원문 ${money(offer.price)}원 · 부가세 별도</span>` : ''}</div>
     <div class="row-bottom"><label class="row-check"><input type="checkbox" data-compare="${html(item.id)}" ${comparing ? 'checked' : ''} aria-label="${html(item.clinic + ' ' + item.title)} 비교 선택"><span>${comparing ? '비교 선택됨' : '비교에 담기'}</span></label>
     <div class="row-utilities"><button class="save-button ${isSaved ? 'saved' : ''}" data-action="save" data-id="${html(item.id)}" aria-pressed="${isSaved}" aria-label="${html(item.clinic + ' ' + item.title)} ${isSaved ? '저장 해제' : '저장'}">${bookmark}<span>${isSaved ? '저장됨' : '저장'}</span></button>${sourceButton(item, '원문 보기')}</div></div>
   </li>`;
@@ -148,10 +137,14 @@ function render() {
   $('#saved-tab').classList.toggle('active', filters.saved);
   $('#all-tab').classList.toggle('active', !filters.saved);
   $('#saved-filter').checked = filters.saved;
+  $('#vat-filter').checked = filters.confirmed;
   $('#compare-count').textContent = comparedIds.length;
   $('#results-title').innerHTML =
     `${html(filters.saved ? '저장한 시술' : filters.category === '전체' ? '전체 시술' : filters.category)} <b>${list.length}</b>`;
   $('#apply-filters').textContent = `결과 ${list.length}개 보기`;
+  $('#catalog-summary').textContent = catalog ? `${catalog.sourceCount}개 출처 · ${items.length}개 시술의 가격과 조건` : '여러 곳에 흩어진 피부 시술 가격';
+  $('#source-filter').innerHTML = '<option value="전체">전체 출처</option>' + (catalog?.sources || []).map((source) => `<option value="${source.id}" ${source.id === filters.source ? 'selected' : ''}>${html(source.name)} (${source.itemCount})</option>`).join('');
+  $('#source-summary').innerHTML = `<button data-action="source" data-value="전체" aria-pressed="${filters.source === '전체'}">전체 <span>${items.length}</span></button>` + (catalog?.sources || []).map((source) => `<button data-action="source" data-value="${source.id}" aria-pressed="${source.id === filters.source}">${html(source.name)} <span>${source.itemCount}</span></button>`).join('');
   $('#category-list').innerHTML = categories
     .map(
       (category) =>
@@ -177,6 +170,8 @@ function render() {
     ['region', filters.region === '전체' ? '' : filters.region],
     ['budget', filters.budget ? money(filters.budget) + '원 이하' : ''],
     ['saved', filters.saved ? '저장한 시술' : ''],
+    ['source', filters.source === '전체' ? '' : sources.find((source) => source.id === filters.source)?.name],
+    ['confirmed', filters.confirmed ? '부가세 확인된 상품' : ''],
   ].filter(([, value]) => value);
   $('#filter-chips').innerHTML =
     chips
@@ -204,7 +199,7 @@ function render() {
   $('#pagination').innerHTML =
     `<p>${pagination.start + 1}–${pagination.end} / ${list.length}개</p><nav aria-label="결과 페이지"><button data-action="page" data-value="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="이전 페이지">‹</button>${Array.from({ length: pagination.pages }, (_, i) => `<button data-action="page" data-value="${i + 1}" class="${page === i + 1 ? 'active' : ''}" ${page === i + 1 ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('')}<button data-action="page" data-value="${page + 1}" ${page === pagination.pages ? 'disabled' : ''} aria-label="다음 페이지">›</button></nav>`;
   $('#collection-info').textContent = catalog
-    ? `${date(catalog.generatedAt)} 수집 · 여신티켓 공개 상품 ${items.length}개`
+    ? `${date(catalog.generatedAt)} 갱신 · ${catalog.sourceCount}개 출처의 공개 상품 ${items.length}개 · 개별 수집 시점은 상세에서 확인`
     : '수집 정보 확인 중';
   const compared = comparedInOrder(items, comparedIds);
   $('#comparison-bar').hidden = !compared.length;
@@ -284,32 +279,36 @@ function comparison() {
   return `<div class="comparison-content"><div class="plain-notice">제품·부위·용량·횟수를 맞춰 확인하세요. 같은 시술명이어도 동일한 옵션은 아닐 수 있습니다.</div>
     <div class="comparison-scroll"><table class="comparison-table"><thead><tr><th scope="col">비교 항목</th>${selected.map((item) => `<th scope="col"><button class="remove-item icon-button" data-action="uncompare" data-id="${html(item.id)}" aria-label="${html(item.clinic)} 비교 해제">×</button><span>${html(item.clinic)}</span><h3>${html(item.title)}</h3></th>`).join('')}</tr></thead><tbody>
     ${row('비교할 옵션', (item) => optionSelect(item))}
-    ${row('기본 표시 가격', (item, offer) => `<strong class="comparison-price">${money(offer.price)}원</strong><p class="cell-note">${vat(item.vat)}</p>`)}
+    ${row('비교 금액', (item) => `<strong class="comparison-price">${money(comparisonPrice(item, selections[item.id]))}원</strong><p class="cell-note">${priceNote(item)}</p>`)}
+    ${row('원문 표시 가격', (item, offer) => `${money(offer.price)}원<p class="cell-note">${vat(item.vat)}</p>`)}
     ${row('용량·횟수', (item, offer) => html(offer.units.join(' · ') || '선택한 옵션·원문에서 확인'))}
     ${row('조건부 혜택가', (item, offer) => (offer.benefitPrice === null ? '옵션·원문에서 확인' : money(offer.benefitPrice) + '원<p class="cell-note">쿠폰·포인트 등 적용 조건 확인</p>'))}
     ${row('방문 위치', (item) => html(item.address || '원문에서 확인'))}
     ${row('확인할 조건', (item) => html(item.checks.join(' / ') || '추가 비용·적용 대상 문의'))}
     ${row('수집 시점', (item) => date(item.crawledAt))}
-    ${row('상품 원문', (item) => sourceButton(item, '여신티켓에서 확인'))}
+    ${row('상품 원문', (item) => sourceButton(item, html(item.source) + '에서 확인'))}
     </tbody></table></div><div class="comparison-footer"><p>최종 금액과 예약 가능 여부는 병원에 확인하세요.</p><button class="button secondary" data-action="download">상담 질문 내려받기</button></div></div>`;
 }
 function detail(item) {
+  const offer = offerOf(item, selections[item.id]);
   const chosen = offerOf(item, selections[item.id]).selected ? selections[item.id] : null;
   const options = [
     { name: '상품 대표 가격', price: item.price, benefitPrice: null },
     ...item.options,
   ];
   return `<div class="detail-content"><p class="detail-category">${html(item.category)} / ${html(item.source)}</p><h3>${html(item.title)}</h3><p class="detail-clinic">${html(item.clinic)}<br>${html(item.address)}</p>
-    <div class="detail-summary"><span>상품 대표 가격</span><strong>${money(item.price)}원</strong><span>${vat(item.vat)}</span></div>
+    <div class="detail-summary"><span>비교에 사용하는 금액</span><strong>${money(comparisonPrice(item, selections[item.id]))}원</strong><span>${priceNote(item)}</span></div>
+    <p class="detail-base-price">원문 표시 가격 ${money(offer.price)}원 · ${vat(item.vat)}${item.validUntil ? ` · ${html(item.validUntil)}까지` : ''}</p>
+    ${item.options.length ? `
     <div class="option-heading"><h4>비교할 옵션 선택</h4><span>공개 ${item.options.length}개 / 전체 ${item.optionCount}개</span></div>
     <div class="detail-options" role="radiogroup" aria-label="비교할 시술 옵션">${options.map((option, i) => `<label class="detail-option ${chosen === i - 1 ? 'active' : ''}"><input type="radio" name="detail-option" data-option="${html(item.id)}" value="${i ? i - 1 : ''}" ${(i === 0 ? chosen === null : chosen === i - 1) ? 'checked' : ''}><span>${html(option.name)}${option.benefitPrice === null ? '' : `<span class="option-description">조건부 혜택가 ${money(option.benefitPrice)}원</span>`}</span><b>${money(option.price)}원</b></label>`).join('')}</div>
-    <p class="detail-footnote">혜택가는 쿠폰·포인트 등 적용 조건을 확인하세요. 공개되지 않은 나머지 옵션은 원문에서 확인할 수 있습니다.</p>
+    <p class="detail-footnote">위 옵션은 원문 표시 금액입니다. 부가세 별도 금액은 비교할 때 10%를 더합니다. 혜택가는 쿠폰·포인트 적용 조건을 확인하세요.</p>` : '<p class="detail-footnote no-options">공개 페이지에서 옵션별 금액을 확인할 수 없어 대표 가격만 수집했습니다. 용량·횟수와 부가세는 원문에서 확인해 주세요.</p>'}
     <div class="detail-questions"><h4>상담 때 확인할 내용</h4><ul><li>원하는 제품·부위·용량·횟수에 해당하는 금액인가요?</li><li>진료비·마취비 등 추가 비용이 있나요?</li><li>첫 방문이나 쿠폰 적용 제한이 있나요?</li></ul><button class="text-button" data-action="download">상담 질문 내려받기</button></div>
     <p class="detail-collected">${date(item.crawledAt)} 수집 · 실시간 예약 정보가 아닙니다.</p>
     <div class="detail-actions"><button class="button secondary" data-action="uncompare" data-id="${html(item.id)}">${comparedIds.includes(item.id) ? '비교 선택됨' : '비교에 담기'}</button>${sourceButton(item, '원문에서 확인')}</div></div>`;
 }
 function guide() {
-  return `<div class="guide-content"><section><h3>가격 기준</h3><p>옵션을 고르기 전에는 상품 대표 가격, 고른 뒤에는 해당 옵션의 기본 가격을 사용합니다. 쿠폰·포인트 적용 혜택가는 별도로 표시합니다.</p></section><section><h3>같은 조건인지 확인하세요</h3><p>제품·장비·부위·용량·횟수가 다르면 같은 시술이 아닐 수 있습니다. 여러 옵션의 단위를 합치거나 단가를 임의로 환산하지 않습니다.</p></section><section><h3>수집 범위</h3><p>여신티켓 공개 상품 ${items.length}개 · ${catalog ? date(catalog.generatedAt) : '확인 중'} 수집</p><p>크롤러를 수동 실행한 뒤 갱신합니다. 시장 전체 가격이나 병원의 품질을 평가하지 않습니다. 최종 금액과 예약 가능 여부는 병원에 확인하세요.</p></section></div>`;
+  return `<div class="guide-content"><section><h3>가격을 비교하는 기준</h3><p>선택한 옵션의 원문 표시 가격을 사용합니다. 부가세 별도로 명시된 금액에는 10%를 더해 비교하고, 부가세를 확인하지 못한 금액은 원문 그대로 표시합니다. 예산 필터와 정렬도 이 기준을 따릅니다.</p><p>쿠폰·포인트 등 조건부 혜택가는 비교 금액에 반영하지 않습니다. 옵션을 고르지 않으면 상품 대표 가격을 사용합니다.</p></section><section><h3>금액 옆의 조건도 보세요</h3><p>제품·장비·부위·용량·횟수가 다르면 같은 시술이 아닐 수 있습니다. 여러 옵션의 단위를 합치거나 단가를 임의로 환산하지 않습니다. 부가세 미확인 상품은 ‘부가세 확인된 상품만’ 필터로 제외할 수 있습니다.</p></section><section><h3>출처와 수집 시점</h3><ul class="source-guide">${(catalog?.sources || []).map((source) => `<li><b>${html(source.name)}</b><span>${html(source.kind)} · 상품 ${source.itemCount}개 / 공개 옵션 ${source.optionCount}개</span><span>${date(source.collectedAt)} 수집</span></li>`).join('')}</ul><p>공개 HTML을 수동 수집하며 실패한 출처는 마지막 정상 데이터를 유지합니다. 화면과 구조화 데이터의 가격이 다르거나 종료된 상품은 갱신 대상에서 제외합니다.</p><p>시장 전체 가격이나 병원의 품질을 평가하지 않습니다. 최종 비용과 예약 가능 여부는 원문과 병원에서 확인하세요.</p></section></div>`;
 }
 function downloadQuestions() {
   const selected =
@@ -323,7 +322,8 @@ function downloadQuestions() {
       const offer = offerOf(item, selections[item.id]);
       return [
         `${item.clinic} · ${item.title}`,
-        `${offer.name} / 기본 표시 가격 ${money(offer.price)}원`,
+        `${offer.name} / 비교 금액 ${money(comparisonPrice(item, selections[item.id]))}원 (${priceNote(item)})`,
+        `원문 ${money(offer.price)}원 / ${vat(item.vat)} / ${item.source}`,
         item.sourceUrl,
         '',
       ];
@@ -367,11 +367,12 @@ document.addEventListener('click', (event) => {
   if (action === 'all') setFilters({ saved: false });
   if (action === 'saved') setFilters({ saved: true });
   if (action === 'category') setFilters({ category: value });
+  if (action === 'source') setFilters({ source: value });
   if (action === 'reset')
-    setFilters({ query: '', category: '전체', region: '전체', budget: '', saved: false });
+    setFilters({ query: '', category: '전체', region: '전체', source: '전체', budget: '', saved: false, confirmed: false });
   if (action === 'remove-filter')
     setFilters({
-      [value]: value === 'saved' ? false : ['category', 'region'].includes(value) ? '전체' : '',
+      [value]: ['saved', 'confirmed'].includes(value) ? false : ['category', 'region', 'source'].includes(value) ? '전체' : '',
     });
   if (action === 'page') {
     page = Number(value);
@@ -399,6 +400,8 @@ document.addEventListener('change', (event) => {
     changeOption(input.dataset.option, input.value === '' ? null : Number(input.value));
   else if (input.matches('[data-compare]')) toggleCompare(input.dataset.compare);
   else if (input.id === 'region-filter') setFilters({ region: input.value });
+  else if (input.id === 'source-filter') setFilters({ source: input.value });
+  else if (input.id === 'vat-filter') setFilters({ confirmed: input.checked });
   else if (input.name === 'budget') setFilters({ budget: input.value });
   else if (input.id === 'saved-filter') setFilters({ saved: input.checked });
   else if (input.id === 'sort') {
