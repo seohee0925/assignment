@@ -1,3 +1,5 @@
+import { sourceOf, validItemId } from './sources.js';
+
 export function offerOf(item, index) {
   const option = Number.isInteger(index) && index >= 0 ? item.options[index] : undefined;
   return {
@@ -8,7 +10,7 @@ export function offerOf(item, index) {
     units: option
       ? [
           ...new Set(
-            option.name.match(/\d+(?:\.\d+)?\s*(?:cc|CC|유닛|U(?![a-z])|샷|회|부위|분|줄)/g) || [],
+            option.name.match(/\d+(?:\.\d+)?\s*(?:cc|CC|유닛|[Uu](?![a-z])|[kK]?J|샷|회|부위|분|줄)/g) || [],
           ),
         ]
       : [],
@@ -22,7 +24,7 @@ export function comparedInOrder(items, ids) {
 
 export function storedIds(value) {
   return Array.isArray(value)
-    ? [...new Set(value.filter((id) => typeof id === 'string' && /^\d+$/.test(id)))]
+    ? [...new Set(value.filter(validItemId))]
     : [];
 }
 
@@ -31,7 +33,7 @@ export function storedSelections(value) {
   return Object.fromEntries(
     Object.entries(value).filter(
       ([id, index]) =>
-        /^\d+$/.test(id) && (index === null || (Number.isInteger(index) && index >= 0)),
+        validItemId(id) && (index === null || (Number.isInteger(index) && index >= 0)),
     ),
   );
 }
@@ -43,19 +45,29 @@ export function pageState(count, page, size = 8) {
 }
 
 export function sourceLink(value) {
-  try {
-    const url = new URL(value);
-    return url.origin === 'https://www.yeoshin.co.kr' &&
-      /^\/event\/mobile\/\d+$/.test(url.pathname) &&
-      !url.search &&
-      !url.hash &&
-      !url.username &&
-      !url.password
-      ? url.href
-      : '#';
-  } catch {
-    return '#';
-  }
+  return sourceOf(value) ? new URL(value).href : '#';
+}
+
+export function comparisonPrice(item, index) {
+  const price = offerOf(item, index).price;
+  return item.vat === 'excluded' ? Math.round(price * 1.1) : price;
+}
+
+export function filterItems(items, filters, selections = {}, sort = 'default') {
+  const words = (filters.query || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const result = items.filter((item) => {
+    const text = `${item.title} ${item.clinic} ${item.address} ${item.category} ${item.source} ${item.options.map((option) => option.name).join(' ')}`.toLowerCase();
+    return words.every((word) => text.includes(word)) &&
+      (!filters.category || filters.category === '전체' || item.category === filters.category) &&
+      (!filters.region || filters.region === '전체' || item.region === filters.region) &&
+      (!filters.source || filters.source === '전체' || item.sourceId === filters.source) &&
+      (!filters.confirmed || item.vat !== 'unknown') &&
+      (!filters.budget || comparisonPrice(item, selections[item.id]) <= Number(filters.budget));
+  });
+  if (sort === 'low' || sort === 'high') result.sort((a, b) =>
+    (comparisonPrice(a, selections[a.id]) - comparisonPrice(b, selections[b.id])) * (sort === 'low' ? 1 : -1));
+  else if (sort === 'name') result.sort((a, b) => a.clinic.localeCompare(b.clinic, 'ko'));
+  return result;
 }
 
 export function escapeHtml(value) {

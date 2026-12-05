@@ -1,17 +1,95 @@
 {
-  "startedAt": "2026-12-04T05:23:34.336Z",
-  "completedAt": "2026-12-04T05:25:39.782Z",
-  "requested": 24,
-  "succeeded": 23,
-  "failures": [
+  "startedAt": "2026-12-05T14:28:02.187Z",
+  "completedAt": "2026-12-05T14:30:07.778Z",
+  "requested": 40,
+  "succeeded": 37,
+  "sources": [
     {
-      "url": "https://www.yeoshin.co.kr/event/mobile/1078",
-      "reason": "판매 중으로 확인되지 않음"
+      "id": "yeoshin",
+      "name": "여신티켓",
+      "requested": 24,
+      "succeeded": 23,
+      "itemCount": 23,
+      "status": "updated",
+      "robots": {
+        "checkedAt": "2026-12-05T14:28:02.229Z",
+        "url": "https://www.yeoshin.co.kr/robots.txt",
+        "delayMs": 5000
+      },
+      "failures": [
+        {
+          "url": "https://www.yeoshin.co.kr/event/mobile/1078",
+          "reason": "판매 중으로 확인되지 않음"
+        }
+      ]
+    },
+    {
+      "id": "babitalk",
+      "name": "바비톡",
+      "requested": 7,
+      "succeeded": 5,
+      "itemCount": 5,
+      "status": "updated",
+      "robots": {
+        "checkedAt": "2026-12-05T14:28:02.325Z",
+        "url": "https://babitalk.com/robots.txt",
+        "delayMs": 5000
+      },
+      "failures": [
+        {
+          "url": "https://babitalk.com/events/76383",
+          "reason": "화면 가격과 구조화 데이터 가격 불일치"
+        },
+        {
+          "url": "https://babitalk.com/events/59550",
+          "reason": "HTTP 404"
+        }
+      ]
+    },
+    {
+      "id": "ston",
+      "name": "스톤클리닉",
+      "requested": 8,
+      "succeeded": 8,
+      "itemCount": 8,
+      "status": "updated",
+      "robots": {
+        "checkedAt": "2026-12-05T14:28:02.255Z",
+        "url": "https://stonclinic.com/robots.txt",
+        "delayMs": 5000
+      },
+      "failures": []
+    },
+    {
+      "id": "da",
+      "name": "디에이의원 명동",
+      "requested": 1,
+      "succeeded": 1,
+      "itemCount": 8,
+      "status": "updated",
+      "robots": {
+        "checkedAt": "2026-12-05T14:28:02.266Z",
+        "url": "https://daclinicmd.com/robots.txt",
+        "delayMs": 5000
+      },
+      "failures": []
     }
   ],
-  "robots": {
-    "checkedAt": "2026-12-04T05:23:34.432Z",
-    "url": "https://www.yeoshin.co.kr/robots.txt",
-    "delayMs": 5000
-  }
+  "failures": [
+    {
+      "source": "여신티켓",
+      "url": "https://www.yeoshin.co.kr/event/mobile/1078",
+      "reason": "판매 중으로 확인되지 않음"
+    },
+    {
+      "source": "바비톡",
+      "url": "https://babitalk.com/events/76383",
+      "reason": "화면 가격과 구조화 데이터 가격 불일치"
+    },
+    {
+      "source": "바비톡",
+      "url": "https://babitalk.com/events/59550",
+      "reason": "HTTP 404"
+    }
+  ]
 }

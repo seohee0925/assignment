@@ -17,6 +17,7 @@ const allowed = new Set([
   'styles.css',
   'app.js',
   'catalog.js',
+  'sources.js',
   'favicon.svg',
   'data/catalog.json',
 ]);

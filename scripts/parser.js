@@ -19,7 +19,7 @@ export function categoryOf(text) {
   if (/보톡스|보툴|코어톡스|제오민/.test(text)) return '보톡스';
   if (/제모/.test(text)) return '제모';
   if (/토닝|레블라이트/.test(text)) return '레이저·토닝';
-  if (/리프팅|인모드|슈링크|울쎄라|온다/.test(text)) return '리프팅';
+  if (/리프팅|인모드|슈링크|울쎄라|온다|써마지|티타늄|소프웨이브|세르프/.test(text)) return '리프팅';
   return '피부관리';
 }
 export function discover(html) {
@@ -118,6 +118,7 @@ export function parseProduct(html, url, crawledAt = new Date().toISOString()) {
   ];
   return {
     id: new URL(url).pathname.split('/').at(-1),
+    sourceId: 'yeoshin',
     title: clean(product.name),
     clinic: clean(product.brand.name),
     price,
