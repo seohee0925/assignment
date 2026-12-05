@@ -196,7 +196,7 @@ body:has(.comparison-bar:not([hidden])) { padding-bottom: 90px; }
 .detail-questions h4 { font-size: 1rem; }
 .detail-questions ul { padding-left: 17px; margin: 12px 0 18px; font-size: 0.875rem; color: var(--muted); line-height: 2; }
 .detail-collected { font-size: 0.8125rem; color: var(--muted); }
-.detail-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; }
+.detail-actions { position: sticky; bottom: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--line); background: var(--paper); }
 .detail-actions > a { font-size: 0.875rem; display: flex; gap: 15px; align-items: center; }
 .detail-actions > a span { font-size: 1.125rem; }
 .guide-content { padding: 8px 32px 35px; }
